@@ -161,6 +161,10 @@
       </style>
   </head>
   <body>
+    <!-- Loading Screen -->
+    <div id="loading-screen" style="position:fixed;z-index:9999;top:0;left:0;width:100vw;height:100vh;background:#fff;display:flex;align-items:center;justify-content:center;transition:opacity 0.5s;">
+      <img src="./asset/images/logo.png" alt="Logo" id="loading-logo" style="width:120px;height:120px;filter:drop-shadow(0 2px 8px #0002);" />
+    </div>
     <header>
       <div class="bg-gray-100 text-gray-800 text-sm">
         <div class="max-w mx-auto">
@@ -1006,6 +1010,28 @@
       </div>
     </footer>
     <!-- Anime.js Animations -->
+    <script>
+      // Loading screen logic
+      document.addEventListener('DOMContentLoaded', function() {
+        // Flashing logo animation
+        anime({
+          targets: '#loading-logo',
+          opacity: [1, 0.2, 1],
+          duration: 1200,
+          easing: 'easeInOutSine',
+          loop: true
+        });
+      });
+      window.addEventListener('load', function() {
+        setTimeout(function() {
+          const loading = document.getElementById('loading-screen');
+          if (loading) {
+            loading.style.opacity = 0;
+            setTimeout(() => loading.style.display = 'none', 500);
+          }
+        }, 800); // Minimum visible time
+      });
+    </script>
     <script>
       // ===================================
       // HERO SECTION ANIMATIONS
