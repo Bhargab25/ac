@@ -95,6 +95,70 @@
       type="text/css"
     />
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    
+    <style>
+      /* Custom styles (if needed) */
+      /* Hide scrollbar for all browsers */
+
+      ::-webkit-scrollbar {
+        display: none;
+      }
+
+      /* Firefox */
+      html {
+        scrollbar-width: none;
+      }
+
+      /* IE / Edge */
+      body {
+        -ms-overflow-style: none;
+      }
+    </style>
+      <script src="https://cdn.jsdelivr.net/npm/animejs@3.2.1/lib/anime.min.js"></script>
+      <style>
+        /* Animation Classes */
+        .hero-item {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+
+        /* Only animate specific elements with animation classes, not all images/headings */
+        .service-card {
+          opacity: 0;
+          transform: translateY(30px);
+        }
+
+        .testimonial-card {
+          opacity: 0;
+          transform: translateY(30px);
+        }
+
+        .scroll-animate h1, 
+        .scroll-animate h2, 
+        .scroll-animate h3 {
+          opacity: 0;
+        }
+
+        .btn {
+          transition: all 0.3s ease;
+        }
+
+        .btn:hover {
+          transform: translateY(-2px);
+          box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Scroll animation trigger class */
+        .scroll-animate {
+          opacity: 0;
+          transform: translateY(40px);
+        }
+
+        .scroll-animate.in-view {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      </style>
   </head>
   <body>
     <header>
@@ -103,7 +167,7 @@
           <div class="flex flex-col md:flex-row md:justify-between gap-2">
             <!-- left badge -->
             <div
-              class="bg-indigo-900 text-white px-4 py-2 rounded-tr-full rounded-br-full flex items-center gap-2 justify-center md:justify-start"
+              class="bg-indigo-900 text-white px-2 py-2 rounded-tr-full rounded-br-full flex items-center gap-2 justify-center md:justify-start"
             >
               <span
                 class="border rounded-full px-2 py-0.5 text-xs font-semibold"
@@ -153,15 +217,13 @@
               tabindex="0"
               class="menu menu-sm dropdown-content bg-base-100 rounded-box z-[1] mt-3 w-52 p-2 shadow"
             >
-              <li><a>Home</a></li>
-              <li><a>About</a></li>
-              <li><a>Services</a></li>
-              <li><a>Finance</a></li>
-              <li><a>Maintenance</a></li>
+              <li><a href="#home">Home</a></li>
+              <li><a href="#about">About</a></li>
+              <li><a href="#services">Services</a></li>
             </ul>
           </div>
 
-          <img src="/asset/images/logo.png" class="h-10" />
+          <img src="./asset/images/logo.png" class="h-10" />
 
           <a class="btn btn-ghost text-lg hidden lg:inline-flex">
             FR Refrigerator and cooling center
@@ -170,11 +232,9 @@
 
         <div class="navbar-center hidden lg:flex">
           <ul class="menu menu-horizontal px-1">
-            <li><a>Home</a></li>
-            <li><a>About</a></li>
-            <li><a>Services</a></li>
-            <li><a>Finance</a></li>
-            <li><a>Maintenance</a></li>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#services">Services</a></li>
           </ul>
         </div>
 
@@ -188,16 +248,17 @@
         </div>
       </nav>
 
-      <section class="relative">
-        <div class="absolute inset-0">
+      <section class="relative" id="home">
+        <div class="absolute inset-0 parallax-bg">
           <img
-            src="/asset/images/hero.jpg"
+            src="./asset/images/hero.jpg"
             class="w-full h-full object-cover"
             alt=""
+            id="hero-bg"
           />
           <div class="absolute inset-0 bg-black/40"></div>
-        </div>
-
+        </div> 
+        
         <div class="relative max-w-7xl mx-auto px-4 py-28">
           <div class="max-w-2xl text-white">
             <p class="uppercase text-sm tracking-widest mb-3">
@@ -205,8 +266,8 @@
             </p>
 
             <h1 class="text-4xl md:text-5xl font-bold leading-tight mb-6">
-              Precision cooling for<br />
-              perfect comfort.
+              AC Repair & Service in Howrah |<br />
+              Same-Day Doorstep Service
             </h1>
 
             <ul class="space-y-3 mb-8">
@@ -220,7 +281,7 @@
 
             <div class="flex flex-wrap items-center gap-6">
               <a
-                href="#"
+                href="#services"
                 class="inline-flex items-center gap-2 bg-orange-500 hover:bg-orange-600 text-white px-6 py-3 rounded-lg font-semibold"
               >
                 View our services →
@@ -320,34 +381,27 @@
           </div>
         </div>
       </section>
-
-      <h1>AC Repair & Service in Kolkata | Same-Day Doorstep Service</h1>
-      <p>
-        Expert AC technicians in Gobindapur, Kolkata. Voltas, LG, Daikin repairs
-        from ₹250. 24/7 availability!
-      </p>
-      <a href="tel:+91XXXXXXXXXX" class="cta">Call Now for Free Quote</a>
     </header>
 
-    <section class="py-16">
+    <section class="py-16" id="about">
       <div class="max-w-7xl mx-auto px-4">
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
           <!-- LEFT : image collage -->
           <div class="grid grid-cols-2 gap-6">
             <img
-              src="/asset/images/hero.jpg"
-              class="rounded-3xl object-cover w-full h-56"
-              alt=""
-            />
-
-            <img
-              src="/asset/images/hero.jpg"
+              src="./asset/images/about-1.jpeg"
               class="rounded-3xl object-cover w-full h-56 mt-10"
               alt=""
             />
 
             <img
-              src="/asset/images/hero.jpg"
+              src="./asset/images/about-4.jpeg"
+              class="rounded-3xl object-cover w-full h-56 mt-10"
+              alt=""
+            />
+
+            <img
+              src="./asset/images/about-3.jpeg"
               class="rounded-3xl object-cover w-full h-56 col-span-2"
               alt=""
             />
@@ -395,16 +449,16 @@
 
             <!-- badges / logos -->
             <div class="flex flex-wrap items-center gap-4 mb-8">
-              <img src="/asset/images/badge-1.png" class="h-8" />
-              <img src="/asset/images/badge-2.png" class="h-8" />
-              <img src="/asset/images/badge-3.png" class="h-8" />
-              <img src="/asset/images/badge-4.png" class="h-8" />
-              <img src="/asset/images/badge-5.png" class="h-8" />
+              <img src="./asset/images/daikin-colour-seeklogo.png" class="h-8 w-20" />
+              <img src="./asset/images/carrier-seeklogo.png" class="h-8" />
+              <img src="./asset/images/godrej-seeklogo.png" class="h-8" />
+              <img src="./asset/images/voltas.png" class="h-8 w-20" />
+              <img src="./asset/images/Samsung_Orig_Wordmark_BLACK_RGB.png" class="h-8" />
             </div>
 
             <!-- actions -->
             <div class="flex flex-wrap items-center gap-6">
-              <a
+              <a href="tel:918670230857"
                 class="btn bg-orange-500 hover:bg-orange-600 text-white border-none rounded-full px-7"
               >
                 HIRE US TODAY →
@@ -413,7 +467,7 @@
               <div>
                 <div class="text-sm text-gray-500">GIVE US A CALL</div>
                 <div class="text-lg font-bold text-indigo-900">
-                  (800)-236-8937
+                  +91 86702 30857
                 </div>
               </div>
             </div>
@@ -422,131 +476,902 @@
       </div>
     </section>
 
-    <div class="container">
-      <!-- Services Overview -->
-      <section id="services">
-        <h2>Our AC Services in Kolkata</h2>
-        <ul>
-          <li>
-            <strong>Split AC Repair Kolkata</strong> - Fix gas leaks, cooling
-            issues fast.
-          </li>
-          <li>
-            <strong>Window AC Installation</strong> - Professional setup with
-            warranty.
-          </li>
-          <li>
-            <strong>AC Maintenance</strong> - Annual service for humid Kolkata
-            summers.
-          </li>
-          <li>
-            <strong>24 Hours AC Repair</strong> - Emergency service across
-            Kolkata.
-          </li>
-        </ul>
-      </section>
+    <section class="bg-gray-50 py-16" id="services">
+      <div class="max-w-7xl mx-auto px-4">
+        <!-- Heading -->
+        <div class="text-center mb-12">
+          <div class="text-xs font-semibold text-indigo-700 uppercase mb-2">
+            OUR SERVICES
+          </div>
 
-      <!-- Why Choose Us -->
-      <section>
-        <h2>Why KCA AC Services?</h2>
-        <ul>
-          <li>Local Kolkata experts - Gobindapur based for quick response.</li>
-          <li>No advance payment - Pay after satisfaction.</li>
-          <li>All brands: Voltas, LG, Daikin, Blue Star, Hitachi.</li>
-          <li>100% satisfaction guarantee.</li>
-        </ul>
-      </section>
+          <h2 class="text-3xl md:text-4xl font-bold text-indigo-900">
+            Comprehensive AC services<br class="hidden sm:block" />
+            for every need
+          </h2>
+        </div>
 
-      <!-- Pricing Table -->
-      <section>
-        <h2>Transparent AC Service Pricing</h2>
-        <table>
-          <thead>
-            <tr>
-              <th>Service</th>
-              <th>Starting Price</th>
-              <th>Time</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>AC Diagnosis</td>
-              <td>₹250</td>
-              <td>30 min</td>
-            </tr>
-            <tr>
-              <td>Split AC Repair</td>
-              <td>₹500</td>
-              <td>1-2 hrs</td>
-            </tr>
-            <tr>
-              <td>AC Installation</td>
-              <td>₹800</td>
-              <td>2 hrs</td>
-            </tr>
-            <tr>
-              <td>Annual Maintenance</td>
-              <td>₹1200</td>
-              <td>1 hr</td>
-            </tr>
-          </tbody>
-        </table>
-      </section>
+        <!-- Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <!-- Card 1 -->
+          <label class="relative cursor-pointer">
+            <input type="radio" name="service" class="peer hidden" checked />
 
-      <!-- FAQs -->
-      <section>
-        <h2>FAQs: AC Service in Kolkata</h2>
-        <details>
-          <summary>How long does AC repair take in Kolkata?</summary>
-          <p>Most repairs complete in 1-2 hours; emergencies within 30 min.</p>
-        </details>
-        <details>
-          <summary>Do you service all AC brands?</summary>
-          <p>Yes, Voltas, LG, Daikin, Samsung, Whirlpool, and more.</p>
-        </details>
-      </section>
+            <img
+              src="./asset/images/service-1.jpg"
+              class="w-full h-[280px] object-cover rounded-3xl"
+              alt=""
+            />
 
-      <!-- Google Map Embed for Local SEO -->
-      <section>
-        <h2>Service Areas in Kolkata</h2>
-        <p>
-          We cover Gobindapur, Salt Lake, Howrah, Park Street, and entire
-          Kolkata.
-        </p>
-        <iframe
+            <div
+              class="rounded-2xl p-6 -mt-16 mx-4 relative z-10 shadow bg-white text-gray-800 peer-checked:bg-orange-500 peer-checked:text-white peer-checked:[&_span]:bg-indigo-900 peer-checked:[&_span]:text-white transition"
+            >
+              <h3 class="text-lg font-semibold mb-2">AC Repair</h3>
+
+              <p class="text-sm mb-4 peer-checked:text-white/90">
+                Fast, reliable air conditioning repair to restore your comfort.
+              </p>
+
+              <span
+                class="btn btn-sm border-none rounded-full bg-orange-500 text-white transition"
+              >
+                BOOK SERVICE →
+              </span>
+            </div>
+          </label>
+
+          <!-- Card 2 -->
+          <label class="relative cursor-pointer">
+            <input type="radio" name="service" class="peer hidden" />
+
+            <img
+              src="./asset/images/service-2.webp"
+              class="w-full h-[280px] object-cover rounded-3xl"
+              alt=""
+            />
+
+            <div
+              class="rounded-2xl p-6 -mt-16 mx-4 relative z-10 shadow bg-white text-gray-800 peer-checked:bg-orange-500 peer-checked:text-white peer-checked:[&_span]:bg-indigo-900 peer-checked:[&_span]:text-white transition"
+            >
+              <h3 class="text-lg font-semibold mb-2">AC Installation</h3>
+
+              <p class="text-sm mb-4">
+                Professional installation of energy efficient air conditioning
+                systems.
+              </p>
+
+              <span
+                class="btn btn-sm border-none rounded-full bg-orange-500 text-white transition"
+              >
+                BOOK SERVICE →
+              </span>
+            </div>
+          </label>
+
+          <!-- Card 3 -->
+          <label class="relative cursor-pointer">
+            <input type="radio" name="service" class="peer hidden" />
+
+            <img
+              src="./asset/images/service-3.webp"
+              class="w-full h-[280px] object-cover rounded-3xl"
+              alt=""
+            />
+
+            <div
+              class="rounded-2xl p-6 -mt-16 mx-4 relative z-10 shadow bg-white text-gray-800 peer-checked:bg-orange-500 peer-checked:text-white peer-checked:[&_span]:bg-indigo-900 peer-checked:[&_span]:text-white transition"
+            >
+              <h3 class="text-lg font-semibold mb-2">AC Duct Cleaning</h3>
+
+              <p class="text-sm mb-4 peer-checked:text-white/90">
+                Thorough cleaning of air ducts to improve airflow and cooling.
+              </p>
+
+              <span
+                class="btn btn-sm border-none rounded-full bg-orange-500 text-white transition"
+                clickable="true" href="tel:918670230857"
+              >
+                BOOK SERVICE →
+              </span>
+            </div>
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <section class="bg-gray-50 py-16">
+      <div class="max-w-7xl mx-auto px-4">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+          <!-- LEFT CONTENT -->
+          <div>
+            <div
+              class="text-xs font-semibold text-indigo-700 uppercase mb-3 flex items-center gap-2"
+            >
+              AREAS WE SERVE
+            </div>
+
+            <h2 class="text-3xl md:text-4xl font-bold text-indigo-900 mb-6">
+              Our service area<br />
+              communities
+            </h2>
+
+            <p class="text-gray-600 mb-6 max-w-lg">
+              At Thanda Servicing, we proudly define ourselves as certified
+              service professionals with a passion for helping our community. We
+              are proud to offer our craftsmanship services in and around the
+              following communities:
+            </p>
+
+            <!-- locations -->
+            <div
+              class="grid grid-cols-2 gap-y-3 gap-x-6 mb-8 text-sm text-indigo-900"
+            >
+              <div class="flex items-center gap-2">
+                <span
+                  class="w-5 h-5 rounded-full border border-indigo-300 flex items-center justify-center"
+                >
+                  📍
+                </span>
+                Odessa
+              </div>
+
+              <div class="flex items-center gap-2">
+                <span
+                  class="w-5 h-5 rounded-full border border-indigo-300 flex items-center justify-center"
+                >
+                  📍
+                </span>
+                Cheval
+              </div>
+
+              <div class="flex items-center gap-2">
+                <span
+                  class="w-5 h-5 rounded-full border border-indigo-300 flex items-center justify-center"
+                >
+                  📍
+                </span>
+                Keystone
+              </div>
+
+              <div class="flex items-center gap-2">
+                <span
+                  class="w-5 h-5 rounded-full border border-indigo-300 flex items-center justify-center"
+                >
+                  📍
+                </span>
+                Greater Northdale
+              </div>
+
+              <div class="flex items-center gap-2">
+                <span
+                  class="w-5 h-5 rounded-full border border-indigo-300 flex items-center justify-center"
+                >
+                  📍
+                </span>
+                Citrus Park
+              </div>
+
+              <div class="flex items-center gap-2">
+                <span
+                  class="w-5 h-5 rounded-full border border-indigo-300 flex items-center justify-center"
+                >
+                  📍
+                </span>
+                Westchase
+              </div>
+            </div>
+
+            <!-- buttons -->
+            <div class="flex flex-wrap items-center gap-5">
+              <a
+                href="tel:918670230857"
+                class="btn bg-orange-500 hover:bg-orange-600 text-white border-none rounded-full px-6"
+              >
+                HIRE US TODAY →
+              </a>
+
+              <div>
+                <div class="text-xs text-gray-500">GIVE US A CALL</div>
+                <div class="text-indigo-900 font-bold text-lg">
+                  +91 86702 30857
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- RIGHT MAP -->
+          <div class="relative">
+            <div class="overflow-hidden rounded-3xl shadow">
+              <!-- Replace this image with your real map image -->
+              <iframe
           class="map"
           src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d14632.765!2d88.366!3d22.492!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a0275d0a4b3b5b7%3A0x8f8f8f8f8f8f8f8f!2sGobindapur%2C+Kolkata!5e0!3m2!1sen!2sin!4v1234567890"
           allowfullscreen=""
-          loading="lazy"
+          loading="lazy" width="100%" height="400"
         ></iframe>
-      </section>
+            </div>
 
-      <!-- Testimonials -->
-      <section>
-        <h2>What Kolkata Customers Say</h2>
-        <blockquote>
-          "Fixed my LG AC in 1 hour! Best service in Gobindapur." - Ravi S.
-        </blockquote>
-      </section>
+            <!-- floating map buttons (top-right) -->
+            <div class="absolute top-4 right-4 flex flex-col gap-2">
+              <button class="btn btn-sm btn-circle bg-white shadow">🗺️</button>
 
-      <!-- CTA Section -->
-      <section style="text-align: center; background: #f8f9fa; padding: 40px">
-        <h2>Ready for Cool Comfort?</h2>
-        <p>Book AC service now - Free visit in Kolkata!</p>
-        <a href="tel:+91XXXXXXXXXX" class="cta">Call 24/7: +91-XXXXXXXXXX</a>
-      </section>
-    </div>
+              <button class="btn btn-sm btn-circle bg-white shadow">⛶</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
 
-    <footer>
-      <p>
-        &copy; 2026 KCA AC Services | Gobindapur, Kolkata |
-        <a href="/privacy">Privacy</a> | <a href="/contact">Contact</a>
-      </p>
-      <!-- NAP for Local SEO -->
-      <p>
-        KCA AC Services, Gobindapur, Kolkata, West Bengal 700XXX | Phone:
-        +91-XXXXXXXXXX
-      </p>
+    <section class="py-20 bg-white">
+      <div class="max-w-7xl mx-auto px-4">
+        <!-- Heading -->
+        <div class="text-center mb-12">
+          <p class="text-xs font-semibold text-indigo-700 uppercase mb-2">
+            Testimonials
+          </p>
+
+          <h2 class="text-3xl md:text-4xl font-bold text-indigo-900 mb-4">
+            Satisfied customers sing our praises
+          </h2>
+
+          <!-- Tabs (UI only) -->
+          <div
+            class="flex justify-center gap-8 items-center text-sm font-medium"
+          >
+            <span class="border-b-2 border-orange-500 pb-1 cursor-pointer">
+              Google
+            </span>
+          </div>
+        </div>
+
+        <!-- Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <!-- Card -->
+          <div class="bg-gray-50 rounded-3xl p-6 shadow-sm">
+            <div class="flex items-center gap-3 mb-4">
+              <img
+                src="https://i.pravatar.cc/80?img=12"
+                class="w-10 h-10 rounded-full"
+              />
+              <div>
+                <p class="font-semibold text-indigo-900">Sarah M.</p>
+                <p class="text-xs text-gray-500">1 month ago</p>
+              </div>
+            </div>
+
+            <div class="rating rating-sm mb-4">
+              <input
+                type="radio"
+                class="mask mask-star bg-orange-400"
+                checked
+              />
+              <input
+                type="radio"
+                class="mask mask-star bg-orange-400"
+                checked
+              />
+              <input
+                type="radio"
+                class="mask mask-star bg-orange-400"
+                checked
+              />
+              <input
+                type="radio"
+                class="mask mask-star bg-orange-400"
+                checked
+              />
+              <input
+                type="radio"
+                class="mask mask-star bg-orange-400"
+                checked
+              />
+            </div>
+
+            <p class="text-sm text-gray-700 mb-6">
+              "Fast, reliable, and professional! My AC was fixed the same day,
+              and now it's cooling perfectly. Highly recommend their service!"
+            </p>
+
+            <div class="flex items-center gap-2 text-sm">
+              <img src="./asset/images/g.webp=s48-fcrop64=1,00000000ffffffff-rw" class="w-5 h-5" />
+              <span class="text-gray-500">Posted on</span>
+              <span class="font-medium">Google</span>
+            </div>
+          </div>
+
+          <!-- Card -->
+          <div class="bg-gray-50 rounded-3xl p-6 shadow-sm">
+            <div class="flex items-center gap-3 mb-4">
+              <img
+                src="https://i.pravatar.cc/80?img=32"
+                class="w-10 h-10 rounded-full"
+              />
+              <div>
+                <p class="font-semibold text-indigo-900">Michael T.</p>
+                <p class="text-xs text-gray-500">14 days ago</p>
+              </div>
+            </div>
+
+            <div class="rating rating-sm mb-4">
+              <input
+                type="radio"
+                class="mask mask-star bg-orange-400"
+                checked
+              />
+              <input
+                type="radio"
+                class="mask mask-star bg-orange-400"
+                checked
+              />
+              <input
+                type="radio"
+                class="mask mask-star bg-orange-400"
+                checked
+              />
+              <input
+                type="radio"
+                class="mask mask-star bg-orange-400"
+                checked
+              />
+              <input
+                type="radio"
+                class="mask mask-star bg-orange-400"
+                checked
+              />
+            </div>
+
+            <p class="text-sm text-gray-700 mb-6">
+              "I called them on a hot day, and they arrived quickly to repair my
+              unit. Their expertise saved me from a major headache. Will
+              definitely use them again."
+            </p>
+
+            <div class="flex items-center gap-2 text-sm">
+              <img src="./asset/images/g.webp=s48-fcrop64=1,00000000ffffffff-rw" class="w-5 h-5" />
+              <span class="text-gray-500">Posted on</span>
+              <span class="font-medium">Google</span>
+            </div>
+          </div>
+
+          <!-- Card -->
+          <div class="bg-gray-50 rounded-3xl p-6 shadow-sm">
+            <div class="flex items-center gap-3 mb-4">
+              <img
+                src="https://i.pravatar.cc/80?img=48"
+                class="w-10 h-10 rounded-full"
+              />
+              <div>
+                <p class="font-semibold text-indigo-900">David R.</p>
+                <p class="text-xs text-gray-500">24 days ago</p>
+              </div>
+            </div>
+
+            <div class="rating rating-sm mb-4">
+              <input
+                type="radio"
+                class="mask mask-star bg-orange-400"
+                checked
+              />
+              <input
+                type="radio"
+                class="mask mask-star bg-orange-400"
+                checked
+              />
+              <input
+                type="radio"
+                class="mask mask-star bg-orange-400"
+                checked
+              />
+              <input
+                type="radio"
+                class="mask mask-star bg-orange-400"
+                checked
+              />
+              <input
+                type="radio"
+                class="mask mask-star bg-orange-400"
+                checked
+              />
+            </div>
+
+            <p class="text-sm text-gray-700 mb-6">
+              "Fast, reliable, and professional! My AC was fixed the same day,
+              and now it's cooling perfectly. Highly recommend their service!"
+            </p>
+
+            <div class="flex items-center gap-2 text-sm">
+              <img src="./asset/images/g.webp=s48-fcrop64=1,00000000ffffffff-rw" class="w-5 h-5" />
+              <span class="text-gray-500">Posted on</span>
+              <span class="font-medium">Google</span>
+            </div>
+          </div>
+        </div>
+    </section>
+
+    <footer
+      class="bg-gradient-to-b from-[#2a004f] to-[#160028] text-white pt-16"
+    >
+      <!-- Top CTA -->
+      <div class="max-w-7xl mx-auto px-4">
+        <div
+          class="bg-[#3b0a78] rounded-full px-6 py-10 md:px-14 md:py-12 flex flex-col md:flex-row items-center justify-between gap-6"
+        >
+          <!-- Logo -->
+          <div class="flex items-center gap-3">
+            <img src="/asset/images/logo.png" class="h-10" />
+            <span class="text-xl font-bold tracking-wide">
+              FR Refrigerator and cooling center
+            </span>
+          </div>
+
+          <!-- Text + Button -->
+          <div class="text-center md:text-left">
+            <p class="text-xs uppercase tracking-widest text-white/70 mb-1">
+              BOOK US
+            </p>
+            <h3 class="text-2xl md:text-3xl font-bold mb-4">
+              Still have questions?
+            </h3>
+
+            <a
+              href="tel:918670230857"
+              class="inline-flex items-center gap-2 bg-orange-500 hover:bg-orange-600 text-white px-6 py-3 rounded-full font-semibold"
+            >
+              BOOK AN APPOINTMENT →
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Main footer -->
+      <div
+        class="max-w-7xl mx-auto px-4 mt-16 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10"
+      >
+        <!-- Quick Links -->
+        <div>
+          <h4 class="font-semibold mb-4">Quick Links</h4>
+          <ul class="space-y-2 text-sm text-white/80">
+            <li><a href="#" class="hover:text-white">Home</a></li>
+            <li><a href="#" class="hover:text-white">About Us</a></li>
+            <li><a href="#" class="hover:text-white">Services</a></li>
+            <li><a href="#" class="hover:text-white">Finance</a></li>
+            <li><a href="#" class="hover:text-white">Maintenance</a></li>
+          </ul>
+        </div>
+
+        <!-- Legal -->
+        <div>
+          <h4 class="font-semibold mb-4">Legal</h4>
+          <ul class="space-y-2 text-sm text-white/80">
+            <li><a href="#" class="hover:text-white">Terms of Condition</a></li>
+            <li><a href="#" class="hover:text-white">Refund Policy</a></li>
+            <li><a href="#" class="hover:text-white">Privacy & Policy</a></li>
+          </ul>
+        </div>
+
+        <!-- Support -->
+        <div>
+          <h4 class="font-semibold mb-4">Get Support</h4>
+
+          <ul class="space-y-3 text-sm text-white/80">
+            <li class="flex items-start gap-2">
+              <span>📍</span>
+              3146 Koontz Lane, TAMPA
+            </li>
+            <li class="flex items-center gap-2">
+              <span>✉️</span>
+              info@thandaservicing.com
+            </li>
+            <li class="flex items-center gap-2">
+              <span>📞</span>
+              (800)-236-8937
+            </li>
+          </ul>
+        </div>
+
+        <!-- Payments -->
+        <div>
+          <h4 class="font-semibold mb-4">We accept</h4>
+
+          <div class="flex flex-wrap gap-3">
+            <img src="/asset/images/visa.png" class="h-6" />
+            <img src="/asset/images/stripe.png" class="h-6" />
+            <img src="/asset/images/mastercard.png" class="h-6" />
+            <img src="/asset/images/gpay.png" class="h-6" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom bar -->
+      <div class="max-w-7xl mx-auto px-4 mt-12">
+        <div
+          class="border-t border-white/10 pt-6 pb-8 flex flex-col md:flex-row items-center justify-between gap-4 text-sm text-white/70"
+        >
+          <span>© Copyright 2025 FR Refrigerator and cooling center</span>
+
+          <div class="flex gap-3">
+            <a
+              class="btn btn-circle btn-sm btn-ghost border border-white/30 text-white"
+              >f</a
+            >
+            <a
+              class="btn btn-circle btn-sm btn-ghost border border-white/30 text-white"
+              >X</a
+            >
+            <a
+              class="btn btn-circle btn-sm btn-ghost border border-white/30 text-white"
+              >▶</a
+            >
+          </div>
+        </div>
+      </div>
     </footer>
+    <!-- Anime.js Animations -->
+    <script>
+      // ===================================
+      // HERO SECTION ANIMATIONS
+      // ===================================
+      const heroTimeline = anime.timeline({
+        autoplay: true,
+        duration: 800,
+      });
+
+      heroTimeline
+        .add({
+          targets: '.hero-item',
+          opacity: [0, 1],
+          translateY: [20, 0],
+          easing: 'easeOutExpo',
+          delay: anime.stagger(150),
+        }, 0)
+        .add({
+          targets: 'h1',
+          opacity: [0, 1],
+          translateY: [30, 0],
+          easing: 'easeOutExpo',
+          duration: 1000,
+        }, 100)
+        .add({
+          targets: '.hero-group ul li',
+          opacity: [0, 1],
+          translateX: [-30, 0],
+          easing: 'easeOutExpo',
+          delay: anime.stagger(100),
+        }, 400);
+
+      // ===================================
+      // BUTTON HOVER ANIMATIONS
+      // ===================================
+      document.querySelectorAll('.btn').forEach(btn => {
+        btn.addEventListener('mouseenter', function() {
+          anime({
+            targets: this,
+            scale: 1.05,
+            duration: 300,
+            easing: 'easeOutQuad',
+          });
+        });
+
+        btn.addEventListener('mouseleave', function() {
+          anime({
+            targets: this,
+            scale: 1,
+            duration: 300,
+            easing: 'easeOutQuad',
+          });
+        });
+      });
+
+      // ===================================
+      // IMAGE ANIMATIONS ON PAGE LOAD
+      // ===================================
+      anime({
+        targets: 'img',
+        opacity: [0, 1],
+        scale: [0.95, 1],
+        duration: 1000,
+        easing: 'easeOutQuad',
+        delay: anime.stagger(100),
+      });
+
+      // ===================================
+      // SCROLL OBSERVER FOR SECTIONS
+      // ===================================
+      const observerOptions = {
+        threshold: 0.2,
+        rootMargin: '0px 0px -100px 0px',
+      };
+
+      const scrollObserver = new IntersectionObserver(function(entries) {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            // Animate main heading
+            anime({
+              targets: entry.target.querySelectorAll('h2'),
+              opacity: [0, 1],
+              translateY: [40, 0],
+              duration: 800,
+              easing: 'easeOutExpo',
+            });
+
+            // Animate paragraphs
+            anime({
+              targets: entry.target.querySelectorAll('p'),
+              opacity: [0, 1],
+              translateY: [30, 0],
+              duration: 700,
+              easing: 'easeOutExpo',
+              delay: anime.stagger(100),
+            });
+
+            // Animate list items
+            anime({
+              targets: entry.target.querySelectorAll('li'),
+              opacity: [0, 1],
+              translateX: [-30, 0],
+              duration: 700,
+              easing: 'easeOutExpo',
+              delay: anime.stagger(80),
+            });
+
+            scrollObserver.unobserve(entry.target);
+          }
+        });
+      }, observerOptions);
+
+      // Observe all sections
+      document.querySelectorAll('section').forEach(section => {
+        scrollObserver.observe(section);
+      });
+
+      // ===================================
+      // SERVICE CARDS STAGGER ANIMATION
+      // ===================================
+      const serviceCardsObserver = new IntersectionObserver(function(entries) {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            const Cards = entry.target.querySelectorAll('label.relative');
+            anime({
+              targets: Cards,
+              opacity: [0, 1],
+              translateY: [40, 0],
+              scale: [0.9, 1],
+              duration: 800,
+              easing: 'easeOutExpo',
+              delay: anime.stagger(150),
+            });
+
+            serviceCardsObserver.unobserve(entry.target);
+          }
+        });
+      }, observerOptions);
+
+      const serviceSection = document.querySelector('section.bg-gray-50');
+      if (serviceSection) {
+        serviceCardsObserver.observe(serviceSection);
+      }
+
+      // ===================================
+      // TESTIMONIALS CARD ANIMATIONS
+      // ===================================
+      const testimonialObserver = new IntersectionObserver(function(entries) {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            const testimonialCards = entry.target.querySelectorAll('.bg-gray-50.rounded-3xl');
+            anime({
+              targets: testimonialCards,
+              opacity: [0, 1],
+              translateY: [50, 0],
+              rotate: [5, 0],
+              duration: 800,
+              easing: 'easeOutExpo',
+              delay: anime.stagger(120),
+            });
+
+            testimonialObserver.unobserve(entry.target);
+          }
+        });
+      }, observerOptions);
+
+      const testimonialSection = Array.from(document.querySelectorAll('section')).find(
+        s => s.textContent.includes('Satisfied customers')
+      );
+      if (testimonialSection) {
+        testimonialObserver.observe(testimonialSection);
+      }
+
+      // ===================================
+      // SMOOTH SCROLL ANIMATION FOR LINKS
+      // ===================================
+      document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+          e.preventDefault();
+          const target = document.querySelector(this.getAttribute('href'));
+          if (target) {
+            anime({
+              targets: window,
+              scrollTop: target.getBoundingClientRect().top + window.scrollY - 100,
+              duration: 1000,
+              easing: 'easeInOutQuad',
+            });
+          }
+        });
+      });
+
+      // ===================================
+      // LOCATION ITEMS ANIMATION
+      // ===================================
+      const locationObserver = new IntersectionObserver(function(entries) {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            const locations = entry.target.querySelectorAll('.flex.items-center.gap-2');
+            anime({
+              targets: locations,
+              opacity: [0, 1],
+              translateX: [-50, 0],
+              duration: 600,
+              easing: 'easeOutQuad',
+              delay: anime.stagger(80),
+            });
+
+            locationObserver.unobserve(entry.target);
+          }
+        });
+      }, observerOptions);
+
+      // Find areas served section
+      const areasSection = Array.from(document.querySelectorAll('section')).find(
+        s => s.textContent.includes('AREAS WE SERVE')
+      );
+      if (areasSection) {
+        locationObserver.observe(areasSection);
+      }
+
+      // ===================================
+      // COUNTER ANIMATION FOR STATS
+      // ===================================
+      function animateCounter(element, finalValue) {
+        anime({
+          targets: element,
+          textContent: [0, finalValue],
+          duration: 2000,
+          easing: 'easeOutExpo',
+          round: 1,
+          update: function(anim) {
+            element.textContent = Math.round(anim.progress * finalValue);
+          }
+        });
+      }
+
+      // ===================================
+      // NAVBAR ANIMATION ON SCROLL
+      // ===================================
+      let lastScrollY = 0;
+      const navbar = document.querySelector('nav.navbar');
+      
+      window.addEventListener('scroll', function() {
+        const currentScrollY = window.scrollY;
+        
+        if (currentScrollY > 50) {
+          anime.set(navbar, {
+            boxShadow: '0 10px 30px rgba(0,0,0,0.1)',
+          });
+        } else {
+          anime.set(navbar, {
+            boxShadow: '0 1px 3px rgba(0,0,0,0.1)',
+          });
+        }
+        
+        lastScrollY = currentScrollY;
+      });
+
+      // ===================================
+      // FORM FOCUS ANIMATIONS
+      // ===================================
+      document.querySelectorAll('input, select, textarea').forEach(input => {
+        input.addEventListener('focus', function() {
+          anime({
+            targets: this,
+            borderColor: '#ea580c',
+            scale: 1.02,
+            duration: 300,
+            easing: 'easeOutQuad',
+          });
+        });
+
+        input.addEventListener('blur', function() {
+          anime({
+            targets: this,
+            scale: 1,
+            duration: 300,
+            easing: 'easeOutQuad',
+          });
+        });
+      });
+
+      // ===================================
+      // FEATURE CHECKMARKS ANIMATION
+      // ===================================
+      const featureObserver = new IntersectionObserver(function(entries) {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            const checkmarks = entry.target.querySelectorAll('li .text-orange-500');
+            anime({
+              targets: checkmarks,
+              scale: [0, 1],
+              rotate: [360, 0],
+              duration: 600,
+              easing: 'easeOutExpo',
+              delay: anime.stagger(100),
+            });
+
+            featureObserver.unobserve(entry.target);
+          }
+        });
+      }, observerOptions);
+
+      // Find and observe feature lists
+      document.querySelectorAll('ul').forEach(ul => {
+        if (ul.parentElement.textContent.includes('✔')) {
+          featureObserver.observe(ul);
+        }
+      });
+
+      // ===================================
+      // RATING STARS ANIMATION
+      // ===================================
+      const ratingObserver = new IntersectionObserver(function(entries) {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            const stars = entry.target.querySelectorAll('.rating input, .mask.mask-star');
+            anime({
+              targets: stars,
+              opacity: [0, 1],
+              scale: [0, 1],
+              duration: 400,
+              easing: 'easeOutExpo',
+              delay: anime.stagger(80),
+            });
+
+            ratingObserver.unobserve(entry.target);
+          }
+        });
+      }, observerOptions);
+
+      document.querySelectorAll('.rating').forEach(r => {
+        ratingObserver.observe(r);
+      });
+
+      // // Parallax effect for hero background
+      // window.addEventListener('scroll', function() {
+      //   const scrolled = window.scrollY;
+      //   const bg = document.getElementById('hero-bg');
+      //   if(bg) bg.style.transform = `translateY(${scrolled * 0.2}px) scale(1.05)`;
+      //   const svg1 = document.getElementById('hero-svg1');
+      //   const svg2 = document.getElementById('hero-svg2');
+      //   if(svg1) svg1.setAttribute('r', 40 + Math.sin(scrolled/100)*10);
+      //   if(svg2) svg2.setAttribute('width', 60 + Math.cos(scrolled/80)*10);
+      // });
+
+      // // Animate SVG shapes in hero
+      // anime({
+      //   targets: '#hero-svg1',
+      //   scale: [0.8, 1.2],
+      //   opacity: [0.5, 1],
+      //   direction: 'alternate',
+      //   loop: true,
+      //   easing: 'easeInOutSine',
+      //   duration: 2000
+      // });
+      // anime({
+      //   targets: '#hero-svg2',
+      //   rotate: [0, 360],
+      //   opacity: [0.5, 1],
+      //   direction: 'alternate',
+      //   loop: true,
+      //   easing: 'easeInOutSine',
+      //   duration: 3000
+      // });
+
+    </script>
   </body>
 </html>
